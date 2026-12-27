@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Error Contacting WalletAPI: a love letter to my bank</title>
+<meta name="description" content="My transfer failed. Here is what I think it cost, and the calmer banking app I would build.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Error Contacting WalletAPI: a love letter to my bank">
+<meta property="og:description" content="My transfer failed. Here is what I think it cost, and the calmer banking app I would build.">
+<meta property="og:image" content="https://4barz.github.io/no-shito-today/images/05-error.png">
+<meta name="twitter:card" content="summary">
+<style>
+body{margin:0;background:#F6F5F1;color:#17211E;font:19px/1.65 Georgia,"Noto Serif",serif}
+main{max-width:680px;margin:0 auto;padding:40px 22px 80px}
+h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.25;letter-spacing:-.01em}
+h1{font-size:2rem} h2{margin-top:2.4em} h3{margin-top:2em}
+a{color:#1F6F5B;overflow-wrap:anywhere}
+img{display:block;width:100%;max-width:320px;height:auto;margin:24px auto;border-radius:22px;border:1px solid #E6E4DD}
+</style></head><body><main>
+<h1>Error Contacting WalletAPI: a love letter to my bank</h1>
+<p>On Sunday, two days after Christmas, I tried to send money from my GTBank app to a mobile wallet. The app said: <strong>"Alert. Error Contacting WalletAPI."</strong></p>
+<p>I'm a software engineer, so I know what an API is. It is the door one computer system knocks on to talk to another. But imagine asking for waakye and being told "error contacting shito supplier". Auntie, just tell me there's no shito today.</p>
+<p>I'm a GTBank Ghana customer. This is what happened, what I think it cost, and what I would build instead. I also have an offer.</p>
+<h2>What happened</h2>
+<p>It seems to have started around 19 December, when the bank was <a href="https://3news.com/business/banking/gtbank-ghana-mobile-money-down-christmas">replying to customers on X</a> that it was working to restore the app. By the 22nd the app was up but the short code (the menu you dial) was down. On Christmas Eve the app came back, except mobile money. On Christmas Day, mobile money was still down. One customer wrote that they were at a shop "begging for my life that I'm not a thief". My transfer failed on the 27th. That is nine days of trouble.</p>
+<p>The bank's explanation was <a href="https://www.riotimesonline.com/gtbank-ghana-mobile-money-outage-christmas/">"some technical challenges"</a>.</p>
+<p>To be fair, several Ghanaian banks had a rough few weeks. Cyber attacks from late November led the <a href="https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf">Bank of Ghana to cut transaction limits</a>. I found nothing linking GTBank's December trouble to those attacks. The bank did answer people on X, and cards and ATMs worked.</p>
+<h2>What it cost</h2>
+<p>The bank hasn't published a figure, so here is my estimate. Take the country's <a href="https://www.bog.gov.gh/wp-content/uploads/2026/11/Summary-of-Economic-and-Financial-Data-November-2026.pdf">1,093 million mobile money transactions in October</a>, the <a href="https://www.bog.gov.gh/wp-content/uploads/2026/10/FinTech-Sector-Report-2026-Q2.pdf">4.4% that go from bank to wallet</a>, and give GTBank about 6% of those, which is <a href="https://b2bgh.com/gtbanks-2026-first-half-profit-rises-28-2-to-gh%C2%A2645m/">its share of deposits</a>. That is about 93,500 transfers a day. At an average fee of GH₵2.50 (the <a href="https://gtbank-ghana.files.svdcdn.com/production/general/GTBank-Tariff-Guide.pdf">tariff</a> is 0.75%, up to GH₵5), nine days comes to <strong>about GH₵2.1 million</strong>, somewhere between GH₵0.8 million and GH₵4.2 million.</p>
+<p>For you and me that is a lot. For GTBank it is small: about eight and a half hours of its income.</p>
+<p>The fees are not the problem. The customers are. In <a href="https://www.ghanamma.com/2026/02/08/digital-banking-apps-replace-atms-as-top-priority-for-ghanaian-customers/">KPMG's 2025 West Africa survey</a>, which covered Ghana and Nigeria, one in three retail customers chose their main bank on app stability and uptime. If just 1% of GTBank's deposits walked away, my estimate is that it would lose about GH₵14 million in interest income every year. I don't know that anyone has left. I would understand if they did.</p>
+<h2>The real problem</h2>
+<p>Things break at every bank. What bothers me is that my app didn't say so. Two days after the bank was telling people on X that mobile money was down, the app still let me fill in a transfer, press send, and receive a message written for an engineer.</p>
+<p>The Bank of Ghana had <a href="https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf">told banks in November</a> to tell customers promptly and clearly what is affected and when it should return. In the UK, Monzo already <a href="https://monzo.com/learn/money-safety/what-happens-if-monzo-goes-down">publishes what happens when it goes down</a>.</p>
+<p>An ostrich with its head in the grass still has the rest of its body on show.</p>
+<h2>What I would build</h2>
+<p>I went through the app screen by screen and drew a calmer one. One colour, big text, a clear next step, and the truth at the top. These are my concepts, with made-up names and money. They are not GTBank's app, and I haven't seen inside its systems.</p>
+<h3>Login</h3>
+<p>The bad news comes before you type your password. If login fails, the app says whose fault it is: your password, your phone or their server. I can only fix two of those.</p>
+<p><img loading="lazy" alt="Concept login screen with a notice that mobile money is down" src="images/01-login.png" /></p>
+<h3>Home</h3>
+<p>Today I get nine icons and a row of tabs at the bottom. Here the balance comes first, then the few things I actually came to do. A small menu at the top moves between Overview, Accounts, Pay and Cards.</p>
+<p><img loading="lazy" alt="Concept home screen with balance, a send button and recent activity" src="images/02-home.png" /></p>
+<h3>Sending money</h3>
+<p>Today, bank transfers and mobile money live in separate places. To me it is one job: who, how much, what it costs, send. You should see the fee before you press the button.</p>
+<p><img loading="lazy" alt="Concept send screen showing the fee and total before sending" src="images/03-send.png" /></p>
+<h3>When something is down</h3>
+<p>Say what is down, what is being done, when you will hear more, and what still works. And don't leave a door open that leads to a wall.</p>
+<p><img loading="lazy" alt="Concept mobile money screen saying the service is down and listing what still works" src="images/04-mobile-money-down.png" /></p>
+<h3>When something fails</h3>
+<p>An error message has one job: tell me what to do next. The first question in my head is always "has my money gone?" Answer that first.</p>
+<p><img loading="lazy" alt="Concept failure screen confirming no money left the account" src="images/05-error.png" /></p>
+<h3>After you press send</h3>
+<p>Today the success screen leads with an advert for a music app. I want the amount, who got it, and proof it arrived.</p>
+<p><img loading="lazy" alt="Concept success screen showing amount, recipient and arrival time" src="images/11-sent.png" /></p>
+<p>The receipt should read like a person wrote it. Mine says "One Cedis Only".</p>
+<p><img loading="lazy" alt="Concept receipt with made-up details" src="images/12-receipt.png" /></p>
+<h3>Activity</h3>
+<p>Today the history shows me long reference numbers. I want names, and after sending, three plain ticks: left your account, on its way, arrived.</p>
+<p><img loading="lazy" alt="Concept activity screen tracking a transfer in three steps" src="images/06-activity.png" /></p>
+<h3>Accounts</h3>
+<p>Two accounts, one list, one tap to switch.</p>
+<p><img loading="lazy" alt="Concept accounts screen listing two accounts and a total" src="images/07-accounts.png" /></p>
+<h3>Paying bills and buying airtime</h3>
+<p>A lot of what we pay, we have paid before. Put "pay again" at the top.</p>
+<p><img loading="lazy" alt="Concept payments screen with recent bills first" src="images/08-bills.png" /></p>
+<h3>Cards and cash</h3>
+<p>Your card, a switch to freeze it, and cardless cash with a countdown on the code.</p>
+<p><img loading="lazy" alt="Concept cards screen with freeze switch and pending withdrawal" src="images/09-cards-cash.png" /></p>
+<h3>Everything else</h3>
+<p>Statements, cheques, dollars, complaints: still there, with a search on top. Today I can open the tab for buying dollars and only then learn the service is not available. Say it on the outside.</p>
+<p><img loading="lazy" alt="Concept menu with search and service status" src="images/10-more.png" /></p>
+<h2>What I would do</h2>
+<ol>
+<li>
+<p><strong>Build one agentic workflow with people in the loop.</strong> An agent is software you give a job, not only a question: read this code, find the fault, write a fix, test it. The workflow covers three ways of working, and the bank picks how far to go:</p>
+<ul>
+<li>People write the code. Agents study the app and write the plan.</li>
+<li>Agents write small fixes. Other agents review them, then engineers review them.</li>
+<li>Agents rebuild the app. Other agents review and test it.</li>
+</ul>
+<p>In all three, people do the final quality checks and sign off before anything goes live.</p>
+</li>
+<li>
+<p><strong>Run it all in a sandbox.</strong> It is a sealed-off copy of the app. The AI models run inside it, so nothing is sent to an outside model provider, and data stays in the region the regulator approves.</p>
+</li>
+<li>
+<p><strong>Use made-up data.</strong> Made-up customers and made-up balances. The agents don't need real ones.</p>
+</li>
+<li>
+<p><strong>Ship in small pieces.</strong> Each change is tested, recorded and easy to undo.</p>
+</li>
+</ol>
+<p>This isn't science fiction. PNC, a US bank, <a href="https://www.bankingdive.com/news/pnc-new-mobile-banking-app-personalization-agentic-ai/824713/">built about 115 agents</a> to handle development and testing for its new mobile app, with people reviewing the output, after modernising its back-end systems. At Citi, <a href="https://www.citigroup.com/rcs/citigpa/storage/public/Earnings/Q32026/3q26-citigroup-earnings-transcript.pdf">14,000 engineers use its main agentic coding tool</a>. It isn't magic either: JPMorgan's finance chief said in October that the benefits <a href="https://lucidate.substack.com/p/banks-have-counted-the-hours-their">don't yet show in quarterly earnings</a>.</p>
+<h2>Fair questions</h2>
+<p><strong>"Weren't banks just attacked by AI agents?"</strong> The governor spoke of "agent swarm" attacks, though <a href="https://darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms">Dark Reading found no hard evidence published</a>. These agents would work on a copy, with no route to anyone's money.</p>
+<p><strong>"What about our data?"</strong> The agents work with made-up data, and nothing is sent to an outside model provider.</p>
+<p><strong>"The Bank of Ghana won't allow it."</strong> Its 2026 rules don't ban AI. They <a href="https://www.newsghana.com.gh/bank-of-ghana-launches-final-cisd-2026-mandates-board-cyber-expertise-and-data-localisation/">keep sensitive data in Ghana and set governance rules</a>, and <a href="https://www.bog.gov.gh/wp-content/uploads/2020/06/Cyber-Information-Security-Directive-2026.pdf">require code reviews and controlled changes</a>. A separate AI directive is <a href="https://www.teknikalgh.com/insights/bank-of-ghana-ai-directive-and-cyber-reviews">still being drafted</a>.</p>
+<p><strong>"What if the AI gets it wrong?"</strong> Sometimes it will. So will people. That's why changes go out in small pieces, get tested first, and can be undone.</p>
+<p><strong>"You don't know our systems."</strong> True. I've only seen the outside, and the fault may sit with a partner. The message on the screen is still the bank's.</p>
+<h2>The offer</h2>
+<p>Dear GTBank: I'll work with you for free, for up to six months, to help give you the best mobile app in your banking space.</p>
+<p>Banks are not indispensable. Customers can leave, and leaving has never been easier. I'd rather help you fix the app.</p>
+<p>The offer is there.</p>
+</main></body></html>
